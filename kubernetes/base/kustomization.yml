@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - externalsecrets.yml
+  - helmreleases.yml
+  - helmrepository.yml
+  - secretstore.yml
+configMapGenerator:
+  - name: twingate-connector-values
+    namespace: twingate
+    files:
+      - values.yml=common-values.yml

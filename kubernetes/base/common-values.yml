@@ -1,0 +1,55 @@
+## Twingate Connector Helm Values
+## https://github.com/Twingate/helm-charts/blob/master/stable/connector/values.yaml
+
+## Resource requests and limits
+## ref: https://kubernetes.io/docs/user-guide/compute-resources/
+##
+resources:
+  requests:
+    cpu: 50m
+    memory: 200Mi
+
+## Additional labels to add to the Deployment's metadata
+##
+additionalLabels: {}
+
+## podAnnotations Extra annotations for Connector pod
+## ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
+##
+podAnnotations: {}
+
+env: {}
+
+## Enable the Linux kernel's net.ipv4.ping_group_range parameter to allow ping a resource.
+## Use only if this sysctls enabled in the cluster (disabled by default)
+## (https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/#enabling-unsafe-sysctls)
+## See also: https://help.twingate.com/hc/en-us/articles/9131363309469-Unable-to-ping-a-resource-protected-by-twingate-even-though-it-can-be-reached-on-other-ports-
+##
+icmpSupport:
+  enabled: true
+
+## Container ports to expose
+## This is useful for exposing metrics endpoints
+## Example for metrics on port 9999:
+##
+containerPorts:
+  - name: metrics
+    containerPort: 9999
+    protocol: TCP
+
+## Prometheus metrics support
+## When enabled, sets TWINGATE_METRICS_PORT env var, exposes the metrics port,
+## and optionally adds Prometheus scrape annotations to the pod.
+##
+metrics:
+  enabled: true
+  port: 9999
+  prometheusAnnotations: true
+  podMonitor:
+    enabled: false
+
+## Connector Arguments
+##
+connector:
+  logLevel: "warning"
+  network: "ilysium.twingate.com"

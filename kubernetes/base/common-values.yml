@@ -43,4 +43,4 @@ metrics:
 ##
 connector:
   logLevel: "warning"
-  network: "ilysium.twingate.com"
+  network: "ilysium"

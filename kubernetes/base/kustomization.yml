@@ -10,3 +10,5 @@ configMapGenerator:
     namespace: twingate
     files:
       - values.yml=common-values.yml
+generatorOptions:
+  disableNameSuffixHash: true

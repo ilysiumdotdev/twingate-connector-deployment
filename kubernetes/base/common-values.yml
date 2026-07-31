@@ -28,15 +28,6 @@ env: {}
 icmpSupport:
   enabled: true
 
-## Container ports to expose
-## This is useful for exposing metrics endpoints
-## Example for metrics on port 9999:
-##
-containerPorts:
-  - name: metrics
-    containerPort: 9999
-    protocol: TCP
-
 ## Prometheus metrics support
 ## When enabled, sets TWINGATE_METRICS_PORT env var, exposes the metrics port,
 ## and optionally adds Prometheus scrape annotations to the pod.
